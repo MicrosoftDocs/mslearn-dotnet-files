@@ -1,0 +1,14 @@
+Sales Summary
+---------------------
+23896.30
+
+Details:
+stores/sales.json: $88.88
+201/sales.json: $22385.32
+201/salestotals.json: $0
+202/sales.json: $1234.22
+202/salestotals.json: $0
+203/sales.json: $99
+203/salestotals.json: $0
+204/sales.json: $88.88
+204/salestotals.json: $0
