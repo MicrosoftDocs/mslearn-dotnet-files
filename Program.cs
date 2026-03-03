@@ -32,7 +32,7 @@ var salesFiles = FindFiles(storesDir);
 
 var salesTotal = CalculateSalesTotal(salesFiles);
 
-File.WriteAllText(Path.Combine(salesTotalDir, "totals.txt"), $"Sales Summary{Environment.NewLine}---------------------{Environment.NewLine}{salesTotal:F2}{Environment.NewLine}{Environment.NewLine}Details:{Environment.NewLine}");
+File.WriteAllText(Path.Combine(salesTotalDir, "totals.txt"), $"Sales Summary{Environment.NewLine}---------------------{Environment.NewLine}Total Sales: ${salesTotal.ToString("N2")}{Environment.NewLine}{Environment.NewLine}Details:{Environment.NewLine}");
 
 GetInfo(salesFiles, salesTotalDir);
 
@@ -44,11 +44,11 @@ void GetInfo(IEnumerable<string> salesFiles, string salestotalDir)
         // Read the contents of the file
         string salesJson = File.ReadAllText(file);
         SalesData? data = JsonConvert.DeserializeObject<SalesData?>(salesJson);
-        if (data != null)
+        if (data != null && data.Total > 0)
         {
             string folderName = Path.GetFileName(Path.GetDirectoryName(file) ?? "");
             string filename = Path.GetFileName(file);
-            File.AppendAllText(Path.Combine(salesTotalDir, "totals.txt"), $"{folderName}/{filename}: ${data.Total}{Environment.NewLine}");
+            File.AppendAllText(Path.Combine(salesTotalDir, "totals.txt"), $"{folderName}  {filename}: ${data.Total.ToString("N2")}{Environment.NewLine}");
         }
     }
 }

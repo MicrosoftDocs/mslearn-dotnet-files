@@ -1,0 +1,24 @@
+
+Part 1 added a filter for if the pizza was gluten free or not. After adding Margarita (with true) I got this.
+GET {{ContosoPizza_HostAddress}}/pizza/glutenfree/true
+Accept: application/json
+Result:
+HTTP/1.1 200 OK
+Connection: close
+Content-Type: application/json; charset=utf-8
+Date: Mon, 02 Mar 2026 23:54:04 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+[
+  {
+    "id": 2,
+    "name": "Veggie",
+    "isGlutenFree": true
+  },
+  {
+    "id": 3,
+    "name": "Margarita",
+    "isGlutenFree": true
+  }
+]
